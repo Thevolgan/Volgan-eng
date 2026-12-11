@@ -212,7 +212,46 @@ section.block { padding-block: clamp(80px, 10vw, 130px); position: relative; }
   .lg-row button { grid-column: 1 / -1; justify-self: start; }
 }
 
-/* 03 segmentos */
+
+/* 03 SAVE */
+.save-top { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.save-fig { border: 1.5px solid var(--ink); background: var(--paper); padding: 14px; position: relative; }
+.save-fig svg { width: 100%; height: auto; display: block; }
+.save-fig .dr { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 2.2s var(--ease); }
+.save-fig.armed .dr { stroke-dashoffset: 1; }
+.save-fig .cap { position: absolute; left: 10px; top: 10px; font: 500 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.alerta { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; border: 1.5px solid var(--ink); background: var(--night); color: var(--white); padding: 16px 18px; }
+.alerta .st { font: 700 .82rem var(--display); letter-spacing: .14em; color: #E07A76; border: 2px solid #E07A76; padding: 6px 10px; transform: rotate(-4deg); white-space: nowrap; }
+.alerta p { margin: 0; font-size: .95rem; color: var(--night-text); }
+.alerta b { color: var(--white); }
+.ramos { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); margin-top: clamp(36px, 5vw, 60px); background: rgba(232,232,229,.7); }
+.ramo { padding: clamp(20px, 3vw, 30px); display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ramo + .ramo { border-left: 1.5px solid var(--ink); }
+.ramo .k { display: flex; justify-content: space-between; gap: 10px; font: 500 .7rem var(--mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.ramo h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); text-transform: uppercase; }
+.ramo > p { color: var(--ink-2); font-size: .95rem; }
+.etapas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.etapas li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.etapas .n { width: 38px; height: 38px; border: 1.3px solid var(--ink); display: grid; place-items: center; font: 500 .95rem var(--display); }
+.etapas b { font: 600 1rem var(--display); text-transform: uppercase; letter-spacing: .02em; display: block; }
+.etapas span { font-size: .88rem; color: var(--ink-2); }
+.ramo .note { font: .78rem var(--mono); color: var(--muted); border-left: 2px solid var(--ink); padding-left: 10px; }
+.ramo .clientes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ramo .clientes span { font: .74rem var(--mono); padding: 4px 8px; border: 1px solid var(--ink); }
+.ramo .btn { justify-self: start; }
+.exige { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); border-top: 0; }
+.exige > div { padding: 16px 18px; border-right: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.exige > div:last-child { border-right: 0; }
+.exige .k { font: 500 .68rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.exige ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: .88rem; color: var(--ink-2); }
+.exige li::before { content: "— "; color: var(--muted); }
+.normas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.normas span { font: .72rem var(--mono); padding: 4px 8px; border: 1px solid var(--ink); background: var(--paper); }
+@media (max-width: 960px) { .save-top, .ramos { grid-template-columns: 1fr; } .ramo + .ramo { border-left: 0; border-top: 1.5px solid var(--ink); } .exige { grid-template-columns: 1fr; } .exige > div { border-right: 0; border-bottom: 1px solid var(--line); } .exige > div:last-child { border-bottom: 0; } }
+@media (max-width: 600px) { .save-fig g { font-size: 14px; } .save-fig { padding: 30px 8px 8px; } }
+@media (max-width: 480px) { .alerta { grid-template-columns: 1fr; } .alerta .st { justify-self: start; } }
+
+/* 04 segmentos */
 .segs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); }
 .seg { padding: 26px; display: grid; gap: 14px; align-content: start; border-right: 1.5px solid var(--ink); position: relative; background: rgba(232,232,229,.6); text-decoration: none; transition: background .3s; min-width: 0; }
 .seg:last-child { border-right: 0; }
@@ -385,10 +424,10 @@ footer { padding-block: 60px 110px; }
     <a class="logo" href="#inicio" aria-label="Volgan Engenharia, início"><span class="mark">V</span><span><b>VOLGAN</b><small>ENGENHARIA</small></span></a>
     <nav class="links" id="links" aria-label="Seções">
       <a href="#servicos"><span>02</span>Serviços</a>
-      <a href="#segmentos"><span>03</span>Segmentos</a>
-      <a href="#projetos"><span>04</span>Projetos</a>
-      <a href="#parceiros"><span>05</span>Parceiros</a>
-      <a href="#contato"><span>08</span>Contato</a>
+      <a href="#save"><span>03</span>SAVE</a>
+      <a href="#segmentos"><span>04</span>Segmentos</a>
+      <a href="#projetos"><span>05</span>Projetos</a>
+      <a href="#contato"><span>09</span>Contato</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="links">MENU</button>
     <a class="btn btn-wa js-wa" href="#contato" data-msg="Olá! Vim pelo site da Volgan Engenharia e gostaria de um orçamento."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
@@ -400,7 +439,7 @@ footer { padding-block: 60px 110px; }
     <div class="gl" id="heroGl" style="--img:url(img/paroquia-altar.webp)"><i class="base"></i><i class="s1"></i><i class="r"></i><i class="c"></i><i class="s2"></i></div>
     <div class="grid-over"></div>
     <div class="wrap inner">
-      <div class="corner-row"><span>Folha 01 / 08</span><span>Esc. 1:1</span><span>Rev. 00</span></div>
+      <div class="corner-row"><span>Folha 01 / 09</span><span>Esc. 1:1</span><span>Rev. 00</span></div>
       <div class="center">
         <h1 class="glitch" data-text="Volgan Engenharia">Volgan Engenharia</h1>
         <p class="sub">Plantas, projetos elétricos, padrão de entrada, diagramas unifilares e modelagem 3D com renderização para residências, indústrias e empresas.</p>
@@ -424,9 +463,9 @@ footer { padding-block: 60px 110px; }
         <div class="carimbo">
           <div class="title"><span>VOLGAN</span><span class="mono" style="font-size:.7rem;letter-spacing:.1em;align-self:center">CARIMBO</span></div>
           <div class="row"><span class="k">Segmentos</span><span class="v">Residencial · Industrial · Empresarial</span></div>
-          <div class="row"><span class="k">Disciplinas</span><span class="v">Arquitetura · Elétrica · 3D</span></div>
+          <div class="row"><span class="k">Disciplinas</span><span class="v">Arquitetura · Elétrica · SAVE · 3D</span></div>
           <div class="row"><span class="k">Ferramentas</span><span class="v">AutoCAD · SketchUp · Render em tempo real</span></div>
-          <div class="row"><span class="k">Norma</span><span class="v">NBR 5410 · padrões da concessionária</span></div>
+          <div class="row"><span class="k">Norma</span><span class="v">NBR 5410 · NBR 17019 · NT 05 CBMAM</span></div>
           <div class="row"><span class="k">Responsável</span><span class="v">Engenheiro, com ART no CREA</span></div>
           <div class="row"><span class="k">Atendimento</span><span class="v">Presencial e online</span></div>
         </div>
@@ -468,6 +507,13 @@ footer { padding-block: 60px 110px; }
           <div><p>Quadros e circuitos representados com clareza para execução, manutenção e regularização.</p><div class="deliv"><span>Unifilar</span><span>Multifilar</span><span>QGBT / QD</span><span>As built</span></div></div>
           <button type="button">Orçar</button>
         </div>
+        <div class="lg-row" data-svc="SAVE · Recarga de veículos elétricos">
+          <span class="code">VE</span>
+          <span class="sym"><svg viewBox="0 0 40 40" fill="none" stroke="#E8E8E5" stroke-width="1.5"><rect x="9" y="4" width="18" height="28" pathLength="1"/><path d="M19 10l-5 8h6l-3 7M27 20h4a3 3 0 0 1 3 3v9a3 3 0 0 1-6 0" pathLength="1"/></svg></span>
+          <div><h3>SAVE · Recarga de veículos elétricos</h3></div>
+          <div><p>Projeto e regularização de carregadores em condomínios, empresas e novos empreendimentos, conforme a NT 05 do CBMAM e a NBR 17019.</p><div class="deliv"><span>Diagnóstico</span><span>Projeto elétrico</span><span>Bombeiros</span><span>Concessionária</span><span>ART</span></div></div>
+          <button type="button">Orçar</button>
+        </div>
         <div class="lg-row" data-svc="Modelagem 3D e renderização">
           <span class="code">3D</span>
           <span class="sym"><svg viewBox="0 0 40 40" fill="none" stroke="#E8E8E5" stroke-width="1.5"><path d="M20 4l14 8v16l-14 8-14-8V12l14-8z" pathLength="1"/><path d="M6 12l14 8 14-8M20 20v16" pathLength="1"/></svg></span>
@@ -476,13 +522,79 @@ footer { padding-block: 60px 110px; }
           <button type="button">Orçar</button>
         </div>
       </div>
-      <div class="cota armed" style="color:#7F8287"><span class="ln"></span><em>5 disciplinas · 1 responsável técnico</em></div>
+      <div class="cota armed" style="color:#7F8287"><span class="ln"></span><em>6 disciplinas · 1 responsável técnico</em></div>
+    </div>
+  </section>
+
+  <section class="block" id="save">
+    <div class="wrap">
+      <div class="sheet-head"><span class="no">03</span><span class="tag">Folha 03 · SAVE · Recarga de veículos elétricos</span><h2>Carregador no condomínio agora tem norma</h2></div>
+      <div class="save-top">
+        <div>
+          <p class="statement" style="margin:0"><b>SAVE</b> é o Sistema de Alimentação de Veículos Elétricos: o ponto de recarga fixo, de parede (wallbox) ou totem. No Amazonas, a <b>Norma Técnica nº 05 do Corpo de Bombeiros (CBMAM)</b> define o que a edificação precisa ter para recarregar com segurança.</p>
+          <div class="alerta"><span class="st">PRAZO VENCIDO</span><p>Edificações que já tinham carregador tiveram <b>1 ano</b> para se adequar a partir da publicação da norma, em julho de 2025. Agora a adequação é <b>exigida na renovação do AVCB</b>.</p></div>
+          <div class="normas"><span>NT 05 · CBMAM</span><span>NBR 17019</span><span>NBR 5410</span><span>NBR IEC 61851-1</span></div>
+        </div>
+        <div class="save-fig armed"><span class="cap">Det. S · Garagem com SAVE</span><svg viewBox="0 0 420 230" fill="none" stroke="#1B1C1E" stroke-width="1.4" role="img" aria-label="Garagem com carregador de parede, veículo elétrico, ponto de desligamento a até 5 metros, chuveiro automático e detector">
+              <path class="dr" pathLength="1" d="M30 22 H400 M30 22 V196 M400 22 V196 M16 196 H414"/>
+              <path class="dr" pathLength="1" d="M8 202 l6 -6 M22 202 l6 -6 M36 202 l6 -6 M380 202 l6 -6 M394 202 l6 -6 M408 202 l6 -6" stroke-width=".8"/>
+              <path class="dr" pathLength="1" d="M30 92 H54 V128 H30 M38 100 H46 M42 106 l-3 6 h5 l-3 6"/>
+              <path class="dr" pathLength="1" d="M54 120 C 96 120, 104 150, 136 154"/>
+              <path class="dr" pathLength="1" d="M120 196 V170 L152 146 H268 L304 170 H348 V196"/>
+              <circle class="dr" pathLength="1" cx="160" cy="196" r="15"/><circle class="dr" pathLength="1" cx="308" cy="196" r="15"/>
+              <path class="dr" pathLength="1" d="M384 100 H400 M384 100 V120 H400 M389 106 V114"/>
+              <path class="dr" pathLength="1" d="M42 62 H392 M42 56 V68 M392 56 V68" stroke-width="1"/>
+              <path class="dr" pathLength="1" d="M120 22 V32 M113 38 L120 32 L127 38 M110 44 l-4 6 M120 44 v7 M130 44 l4 6" stroke-width="1"/>
+              <circle class="dr" pathLength="1" cx="300" cy="30" r="7"/>
+              <g fill="#1B1C1E" stroke="none" font-family="IBM Plex Mono, monospace" font-size="9">
+                <text x="200" y="56" fill="#1B1C1E">≤ 5 m</text>
+                <text x="36" y="84">SAVE · MODO 3</text>
+                <text x="350" y="138">DESLIG.</text>
+                <text x="134" y="38">SPK</text>
+                <text x="312" y="33">DET</text>
+              </g>
+            </svg></div>
+      </div>
+
+      <div class="ramos">
+        <div class="ramo">
+          <span class="k"><span>Ramo A</span><span>Síndicos e administradoras</span></span>
+          <h3>Condomínios que já têm carregador</h3>
+          <p>Regularização completa, do diagnóstico ao AVCB, em um único responsável técnico.</p>
+          <ol class="etapas">
+            <li><span class="n">01</span><div><b>Diagnóstico SAVE</b><span>Vistoria e laudo: carregadores existentes, carga disponível, o que falta para a NT 05 e estimativa de custo.</span></div></li>
+            <li><span class="n">02</span><div><b>Projeto elétrico SAVE</b><span>Estudo de carga do prédio, circuitos exclusivos, proteções, pontos de desligamento, sinalização e gestão de carga, com ART.</span></div></li>
+            <li><span class="n">03</span><div><b>Regularização nos Bombeiros</b><span>Atualização do projeto de incêndio, protocolo e acompanhamento até o AVCB.</span></div></li>
+            <li><span class="n">04</span><div><b>Concessionária</b><span>Aumento de carga ou alteração do padrão de entrada, quando o prédio não comporta a nova demanda.</span></div></li>
+          </ol>
+          <p class="note">A norma também pede inspeção periódica: oferecemos contrato de inspeção anual.</p>
+          <a class="btn save-cta" href="#contato" data-svc="SAVE · Recarga de veículos elétricos" data-tipo="Condomínio">Agendar diagnóstico SAVE</a>
+        </div>
+        <div class="ramo">
+          <span class="k"><span>Ramo B</span><span>B2B</span></span>
+          <h3>Novos empreendimentos e instaladores</h3>
+          <p>Projeto SAVE completo para prédios em aprovação e para quem vende ou instala carregadores e precisa de engenheiro com ART.</p>
+          <div class="clientes"><span>Construtoras</span><span>Instaladores de wallbox</span><span>Lojas de carregadores</span><span>Concessionárias de veículos</span><span>Shoppings e estacionamentos</span><span>Empresas com frota</span></div>
+          <ol class="etapas">
+            <li><span class="n">01</span><div><b>Projeto elétrico SAVE</b><span>Dimensionamento, proteções e gestão de carga conforme NBR 17019 e NBR 5410.</span></div></li>
+            <li><span class="n">02</span><div><b>Exigências de incêndio</b><span>Itens da NT 05 para prédio novo, integrados ao projeto da edificação.</span></div></li>
+            <li><span class="n">03</span><div><b>Bombeiros e concessionária</b><span>Regularização no CBMAM e pedido de ligação ou aumento de carga.</span></div></li>
+          </ol>
+          <p class="note">Plano parceiro para instaladores: preço fixo por projeto com ART.</p>
+          <a class="btn btn-ghost save-cta" href="#contato" data-svc="Parceria para empresas" data-tipo="Empresarial">Quero ser parceiro</a>
+        </div>
+      </div>
+      <div class="exige">
+        <div><span class="k">Elétrica</span><ul><li>Carregadores modo 3 ou 4 (wallbox ou estação)</li><li>Circuito e disjuntor identificados por ponto</li><li>Desligamento manual a até 5 m de cada carregador e do acesso</li></ul></div>
+        <div><span class="k">Prédio existente com SAVE</span><ul><li>Chuveiros automáticos (sprinklers)</li><li>Detecção de incêndio</li><li>Gerenciamento de riscos</li></ul></div>
+        <div><span class="k">Responsabilidade</span><ul><li>Responsável técnico com ART</li><li>Empresa instaladora</li><li>Proprietário ou síndico</li></ul></div>
+      </div>
     </div>
   </section>
 
   <section class="block" id="segmentos">
     <div class="wrap">
-      <div class="sheet-head"><span class="no">03</span><span class="tag">Folha 03 · Segmentos</span><h2>Da casa ao galpão</h2></div>
+      <div class="sheet-head"><span class="no">04</span><span class="tag">Folha 04 · Segmentos</span><h2>Da casa ao galpão</h2></div>
       <div class="segs">
         <a class="seg" href="#contato" data-tipo="Residencial">
           <span class="k"><span>Det. A</span><span>Residencial</span></span>
@@ -526,7 +638,7 @@ footer { padding-block: 60px 110px; }
 
   <section class="block" id="projetos" style="padding-top:0">
     <div class="wrap">
-      <div class="sheet-head"><span class="no">04</span><span class="tag">Folha 04 · Projetos</span><h2>Trabalhos realizados</h2><p class="lead">Clique na imagem para ampliar. As miniaturas trocam a vista.</p></div>
+      <div class="sheet-head"><span class="no">05</span><span class="tag">Folha 05 · Projetos</span><h2>Trabalhos realizados</h2><p class="lead">Clique na imagem para ampliar. As miniaturas trocam a vista.</p></div>
 
       <article class="case" data-case="paroquia">
         <div class="media">
@@ -621,7 +733,7 @@ footer { padding-block: 60px 110px; }
 
   <section class="block" id="parceiros" style="padding-top:0">
     <div class="wrap">
-      <div class="sheet-head"><span class="no">05</span><span class="tag">Folha 05 · Parceiros</span><h2>Empresas atendidas</h2><p class="lead">Além de clientes finais, prestamos serviços de engenharia para outras empresas do setor.</p></div>
+      <div class="sheet-head"><span class="no">06</span><span class="tag">Folha 06 · Parceiros</span><h2>Empresas atendidas</h2><p class="lead">Além de clientes finais, prestamos serviços de engenharia para outras empresas do setor.</p></div>
       <div class="partners">
         <article class="stamp"><span class="seal">ES</span><h3>Energin Sustentabilidade</h3><p>Prestação de serviços de engenharia.</p><span class="note">Parceria B2B</span></article>
         <article class="stamp"><span class="seal">AF</span><h3>AF Engenharia</h3><p>Prestação de serviços de engenharia.</p><span class="note">Parceria B2B</span></article>
@@ -636,7 +748,7 @@ footer { padding-block: 60px 110px; }
 
   <section class="block dark" id="processo">
     <div class="wrap">
-      <div class="sheet-head"><span class="no">06</span><span class="tag">Folha 06 · Fluxo</span><h2>Do primeiro contato à ART</h2><p class="lead">Você sabe o escopo, o prazo e o valor antes de começar.</p></div>
+      <div class="sheet-head"><span class="no">07</span><span class="tag">Folha 07 · Fluxo</span><h2>Do primeiro contato à ART</h2><p class="lead">Você sabe o escopo, o prazo e o valor antes de começar.</p></div>
       <div class="flowline" id="flow">
         <span class="wire"><i></i></span>
         <div class="node"><span class="dot">01</span><h3>Conversa</h3><p>Você conta o que precisa pelo WhatsApp e envia fotos, plantas ou contas de energia.</p><span class="dev">ENTRADA</span></div>
@@ -649,10 +761,11 @@ footer { padding-block: 60px 110px; }
 
   <section class="block" id="duvidas">
     <div class="wrap">
-      <div class="sheet-head"><span class="no">07</span><span class="tag">Folha 07 · Notas gerais</span><h2>Dúvidas frequentes</h2></div>
+      <div class="sheet-head"><span class="no">08</span><span class="tag">Folha 08 · Notas gerais</span><h2>Dúvidas frequentes</h2></div>
       <div class="notes">
         <details><summary>Quanto custa um projeto elétrico?</summary><p>Depende da área, do número de circuitos e do tipo de imóvel. Depois de uma conversa rápida, você recebe uma proposta com escopo, prazo e valor fechados, sem custo.</p></details>
         <details><summary>Preciso de projeto para trocar o padrão de entrada?</summary><p>Para ligação nova ou aumento de carga, a concessionária normalmente exige a documentação técnica do padrão. Fazemos o dimensionamento e a documentação conforme as normas da distribuidora da sua região.</p></details>
+        <details><summary>Meu condomínio é obrigado a ter carregador de carro elétrico?</summary><p>Não. A NT 05 do Corpo de Bombeiros do Amazonas vale para edificações que já têm ou vão instalar carregadores (SAVE). Quem já tem precisa se adequar, e a cobrança acontece na renovação do AVCB.</p></details>
         <details><summary>Os projetos vêm com ART?</summary><p>Sim. Os projetos técnicos são assinados pelo engenheiro responsável, com emissão de ART no CREA.</p></details>
         <details><summary>Vocês atendem indústrias e empresas?</summary><p>Sim. Fazemos levantamento de carga, diagramas unifilares, projetos de quadros e adequações para galpões, comércios e escritórios.</p></details>
         <details><summary>Posso contratar só o 3D e o render?</summary><p>Sim. A modelagem e a renderização podem ser contratadas separadas, a partir da sua planta ou de um projeto de arquitetura existente.</p></details>
@@ -665,7 +778,7 @@ footer { padding-block: 60px 110px; }
     <div class="wrap">
       <div class="os">
         <div class="left">
-          <div class="sheet-head" style="margin:0"><span class="no">08</span><span class="tag">Folha 08 · Ordem de serviço</span><h2>Abra seu projeto</h2></div>
+          <div class="sheet-head" style="margin:0"><span class="no">09</span><span class="tag">Folha 09 · Ordem de serviço</span><h2>Abra seu projeto</h2></div>
           <p>Preencha a ordem de serviço. Ao enviar, a conversa abre no WhatsApp com seus dados prontos e respondemos em horário comercial.</p>
           <a class="btn on-dark js-wa" style="justify-self:start" href="#contato" data-msg="Olá! Vim pelo site da Volgan Engenharia e gostaria de um orçamento."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Chamar direto</a>
           <p class="direct">Número: <b id="waNumber">—</b></p>
@@ -676,9 +789,9 @@ footer { padding-block: 60px 110px; }
           <div class="f l"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name"><span class="err" id="e-nome"></span></div>
           <div class="f"><label for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"><span class="err" id="e-tel"></span></div>
           <div class="f l"><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" autocomplete="address-level2"><span class="err" id="e-cidade"></span></div>
-          <div class="f"><label for="f-tipo">Segmento</label><select id="f-tipo" name="tipo"><option>Residencial</option><option>Industrial</option><option>Empresarial</option></select></div>
+          <div class="f"><label for="f-tipo">Segmento</label><select id="f-tipo" name="tipo"><option>Residencial</option><option>Condomínio</option><option>Industrial</option><option>Empresarial</option></select></div>
           <div class="f full"><label for="f-svc">Serviço</label>
-            <select id="f-svc" name="servico"><option>Plantas baixas / projeto arquitetônico</option><option>Projeto elétrico</option><option>Padrão de entrada</option><option>Diagrama unifilar</option><option>Modelagem 3D e renderização</option><option>Pacote / mais de um serviço</option><option>Parceria para empresas</option></select></div>
+            <select id="f-svc" name="servico"><option>Plantas baixas / projeto arquitetônico</option><option>Projeto elétrico</option><option>Padrão de entrada</option><option>Diagrama unifilar</option><option>Modelagem 3D e renderização</option><option>SAVE · Recarga de veículos elétricos</option><option>Pacote / mais de um serviço</option><option>Parceria para empresas</option></select></div>
           <div class="f full"><label for="f-msg">Descrição (opcional)</label><textarea id="f-msg" name="mensagem" placeholder="Ex.: casa de 120 m², preciso do projeto elétrico e do padrão de entrada."></textarea></div>
           <label class="check" for="f-lgpd"><input type="checkbox" id="f-lgpd" name="consentimento"><span>Autorizo a Volgan Engenharia a usar meus dados para responder a este pedido, conforme a LGPD.</span></label>
           <div class="send">
@@ -696,10 +809,10 @@ footer { padding-block: 60px 110px; }
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="#inicio"><span class="mark">V</span><span><b>VOLGAN</b><small>ENGENHARIA</small></span></a><p style="color:var(--muted);margin-top:8px">Projetos residenciais, industriais e empresariais.</p></div>
-      <div><h4>Folhas</h4><a href="#servicos">02 Serviços</a><a href="#segmentos">03 Segmentos</a><a href="#projetos">04 Projetos</a><a href="#parceiros">05 Parceiros</a></div>
+      <div><h4>Folhas</h4><a href="#servicos">02 Serviços</a><a href="#save">03 SAVE · Veículos elétricos</a><a href="#segmentos">04 Segmentos</a><a href="#projetos">05 Projetos</a><a href="#parceiros">06 Parceiros</a></div>
       <div><h4>Contato</h4><a class="js-wa" href="#contato" data-msg="Olá! Vim pelo site da Volgan Engenharia.">WhatsApp</a><a href="https://instagram.com/volgan_eng" target="_blank" rel="noopener">Instagram @volgan_eng</a><span>(92) 99469-0940</span></div>
       <div><h4>Garantia técnica</h4><span>Projetos com ART</span><span>Conforme NBR 5410</span><span>Atendimento presencial e online</span></div>
-      <div class="bottom"><span>VOLGAN ENGENHARIA</span><span>FOLHA 08/08 · REV. 00</span></div>
+      <div class="bottom"><span>VOLGAN ENGENHARIA</span><span>FOLHA 09/09 · REV. 01</span></div>
     </div>
   </div>
 </footer>
@@ -800,6 +913,7 @@ const svcSel = $("#f-svc"), tipoSel = $("#f-tipo");
 function goForm() { $("#contato").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#f-nome").focus({ preventScroll: true }), 700); }
 $$(".lg-row").forEach(r => r.addEventListener("click", () => { svcSel.value = r.dataset.svc; goForm(); }));
 $$(".seg").forEach(a => a.addEventListener("click", e => { e.preventDefault(); tipoSel.value = a.dataset.tipo; goForm(); }));
+$$(".save-cta").forEach(a => a.addEventListener("click", e => { e.preventDefault(); svcSel.value = a.dataset.svc; tipoSel.value = a.dataset.tipo; goForm(); }));
 
 /* ---------- entrada, cotas, desenhos e contadores ---------- */
 const below = el => el.getBoundingClientRect().top > innerHeight * .9;
@@ -818,6 +932,7 @@ if (!reduce) {
   $$(".sheet-head, .scope > *, .lg-row, .stamp, .node, .notes details, .case .spec, .case .media").forEach((el, i) => { if (below(el)) { el.classList.add("pre"); el.style.transitionDelay = (i % 3) * 70 + "ms"; io.observe(el); } });
   $$(".cota").forEach(el => { if (below(el)) io.observe(el); else el.classList.remove("armed"); });
   $$(".seg").forEach(el => { if (below(el)) { el.classList.add("armed"); io.observe(el); } });
+  $$(".save-fig").forEach(el => { if (below(el)) io.observe(el); else el.classList.remove("armed"); });
   io.observe($("#nums"));
 } else $$(".armed").forEach(el => el.classList.remove("armed"));
 
